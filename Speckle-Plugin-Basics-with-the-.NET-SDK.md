@@ -43,7 +43,7 @@ Again a (mostly) generated set of classes from the spec. It contains all the cla
 
 > All Speckle objects should have at two hashes: `geometryHash` and `hash`. The `geometryHash` is self explanatory, and the `hash` = `geometryHash + a hash of the object's properties dictionary`. 
 
-### 4. Converter
+### 4. Conversion Flows
 The converter exposes some static convenience methods, for stuff like getting `byte[]` out of objects, etc. It's main role though is exposed via two functions, `Serialize(object)` and `Deserialize(object)`. 
 
 > Essential reading: https://speckle.works/blog/schemasandstandards/
@@ -69,9 +69,25 @@ For example, check the [rhino converter out](https://github.com/speckleworks/Spe
     }
 ```
 
+### 5. App Specific Converters 
+
+The way things stand right now allow you to separate concerns easily, and create an app specific converter like this:
+
+```cs
+namespace Speckle_YOURAPP_Converter
+{
+  public static class Speckle_YOURAPP_Converter
+  {
+    // add an extension method to SpecklePoint to convert it into a YOURAPP_Point
+    public static YOURAPP_Point ToNative(this SpecklePoint object) {}
+    // add an extension method to YOURAPP_Point to convert it into a SpecklePoint
+    public static SpeckleObject ToSpeckle(this YourObjectType) {} 
+    // etc.
+  }
+}
+```
+
+Theoretically, without further hassle, `SpeckleCore` should pick these methods up and use them to convert things back and forth. Just make sure the assembly containing the converter is loaded and accessible. 
 
 ## Plugin Architecture
-...
-
-## Converter Architecture
 ...
